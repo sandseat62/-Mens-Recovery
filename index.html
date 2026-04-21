@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grace Community Church - Recovery Ministry Playbook</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        stone: {
+                            50: '#fafaf9',
+                            100: '#f5f5f4',
+                            200: '#e7e5e4',
+                            800: '#292524',
+                            900: '#1c1917',
+                        },
+                        brand: {
+                            light: '#e0f2fe', // sky-100
+                            DEFAULT: '#0ea5e9', // sky-500
+                            dark: '#0369a1', // sky-700
+                        },
+                        warning: {
+                            light: '#fee2e2',
+                            DEFAULT: '#ef4444',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        /* Essential Chart Container Constraints */
+        .chart-container { 
+            position: relative; 
+            width: 100%; 
+            max-width: 600px; 
+            margin-left: auto; 
+            margin-right: auto; 
+            height: 350px; 
+            max-height: 400px; 
+        }
+        @media (min-width: 768px) { 
+            .chart-container { height: 380px; } 
+        }
+        
+        /* Utility */
+        .hide-section { display: none; }
+        .fade-in { animation: fadeIn 0.3s ease-in-out; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        
+        /* Custom UI Elements (NO SVG) */
+        .tier-card { transition: transform 0.2s; border-top: 4px solid #0ea5e9; }
+        .tier-card:hover { transform: translateY(-5px); box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1); }
+        .nav-active { border-bottom: 3px solid #0ea5e9; color: #0369a1; font-weight: 600; }
+    </style>
+</head>
+<body class="bg-stone-50 text-stone-800 font-sans antialiased min-h-screen flex flex-col">
+
+    <!-- Chosen Palette: Warm Neutrals (Stone) with Sky Blue accents for healing/grace, and distinct Red for warnings/mandatory policies. -->
+    
+    <!-- Application Structure Plan: A tabbed "Playbook Dashboard" for ministry leaders. 
+         WHY: A church SOP needs to be quickly navigable. Leaders might need to reference "Mandatory Reporting" urgently, or review "Meeting Format" right before a group. A single-page tabbed interface prevents losing context.
+         FLOW: Header -> Nav Bar -> Dynamic Content Area. 
+         Sections map to the SOP: Overview, Phase 1 (Onboarding/Checklist), Phase 2 (Group Format/Rules), Policies (Urgent), Training (Hierarchies). -->
+
+    <!-- Visualization & Content Choices: 
+         1. Goal: Compare/Proportions (Meeting format) -> Viz: Chart.js Doughnut -> Interaction: Hover tooltips -> Justification: Shows time budgeting clearly.
+         2. Goal: Organize (Group Readiness) -> Viz: Interactive HTML Form -> Interaction: Checkboxes trigger visual feedback -> Justification: Turns passive reading into an active assessment tool.
+         3. Goal: Hierarchy (3-Tiered Support) -> Viz: HTML/CSS CSS Flex Grid (Pyramid-esque) -> Interaction: Hover effects -> Justification: Clearly delineates volunteer vs. professional boundaries without needing SVG/Mermaid.
+         4. Goal: Inform (Mandatory Reporting) -> Viz: High-contrast Text Cards -> Interaction: Click to expand details -> Justification: Crucial legal info must be immediately legible and visually distinct. -->
+
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. All icons are unicode. -->
+
+    <!-- Header -->
+    <header class="bg-white shadow-sm border-b border-stone-200 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center space-x-3">
+                    <span class="text-3xl" aria-hidden="true">&#10014;</span> <!-- Unicode Cross -->
+                    <div>
+                        <h1 class="text-xl font-bold text-stone-900 leading-tight">Men's Recovery Playbook</h1>
+                        <p class="text-xs text-stone-500 font-medium">Grace Community Church &bull; Detroit, MI</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Navigation -->
+            <nav class="flex overflow-x-auto space-x-8 mt-2 no-scrollbar" id="main-nav">
+                <button onclick="navigate('overview')" class="nav-btn nav-active pb-3 text-sm font-medium text-stone-500 hover:text-stone-700 whitespace-nowrap" data-target="overview">Dashboard</button>
+                <button onclick="navigate('phase1')" class="nav-btn pb-3 text-sm font-medium text-stone-500 hover:text-stone-700 whitespace-nowrap" data-target="phase1">Phase 1: Onboarding</button>
+                <button onclick="navigate('phase2')" class="nav-btn pb-3 text-sm font-medium text-stone-500 hover:text-stone-700 whitespace-nowrap" data-target="phase2">Phase 2: Proven Men Groups</button>
+                <button onclick="navigate('policies')" class="nav-btn pb-3 text-sm font-medium text-warning hover:text-red-700 whitespace-nowrap" data-target="policies">Disclosures & Policy</button>
+                <button onclick="navigate('training')" class="nav-btn pb-3 text-sm font-medium text-stone-500 hover:text-stone-700 whitespace-nowrap" data-target="training">Volunteer Training</button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full">
+
+        <!-- OVERVIEW SECTION -->
+        <section id="overview" class="content-section fade-in">
+            <div class="mb-8">
+                <h2 class="text-2xl font-bold text-stone-900 mb-2">Ministry Overview: The "No Curtains" Culture</h2>
+                <p class="text-stone-600 max-w-3xl">
+                    Welcome to the operating framework for the Men's Pornography Recovery Ministry. This dashboard outlines our two-phased approach to helping men find freedom. At Grace Community Church, we embrace a "no curtains" culture—meaning we value authenticity, vulnerability, and bringing struggles into the light without shame.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-stone-200">
+                    <h3 class="text-lg font-bold text-brand-dark mb-4">&#128202; The Two-Phase Journey</h3>
+                    <p class="text-sm text-stone-600 mb-4">
+                        We do not rush men into accountability groups. We start with establishing their identity in Christ through individual mentoring, then transition to community accountability.
+                    </p>
+                    <div class="space-y-4">
+                        <div class="flex items-start p-4 bg-brand-light rounded-lg">
+                            <span class="text-2xl mr-4">&#10112;</span>
+                            <div>
+                                <h4 class="font-bold text-brand-dark">Phase 1: Steps to Freedom</h4>
+                                <p class="text-sm text-stone-700">1-on-1 private onboarding focusing on spiritual identity, repentance, and breaking strongholds before addressing the specific addiction.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start p-4 bg-stone-100 rounded-lg">
+                            <span class="text-2xl mr-4">&#10113;</span>
+                            <div>
+                                <h4 class="font-bold text-stone-800">Phase 2: Proven Men Groups</h4>
+                                <p class="text-sm text-stone-600">12-week small groups focusing on the workbook, weekly check-ins, and shared accountability.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-stone-200 flex flex-col justify-center">
+                    <h3 class="text-lg font-bold text-stone-800 mb-2 text-center">Ministry Capacity Target</h3>
+                    <p class="text-xs text-stone-500 text-center mb-4">Estimated distribution of men across the ministry pipeline</p>
+                    <!-- Chart Container -->
+                    <div class="chart-container">
+                        <canvas id="pipelineChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PHASE 1 SECTION -->
+        <section id="phase1" class="content-section hide-section fade-in">
+            <div class="mb-8">
+                <h2 class="text-2xl font-bold text-stone-900 mb-2">Phase One: 'Steps to Freedom' SOP</h2>
+                <p class="text-stone-600 max-w-3xl">
+                    The goal of this one-on-one phase is to establish the man's identity in Christ, guide him through foundational repentance, and assess his readiness for a small group environment.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- SOP Text -->
+                <div class="space-y-6">
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-stone-200">
+                        <h3 class="font-bold text-lg border-b pb-2 mb-4 text-brand-dark">A. Intake & Scheduling</h3>
+                        <ul class="list-disc pl-5 space-y-2 text-stone-700 text-sm">
+                            <li><strong>Private Outreach:</strong> Respond to intake requests within 24 hours to schedule a private meeting.</li>
+                            <li><strong>Setting the Stage:</strong> Meet in a quiet, private room. Explain the two-phase process clearly.</li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-stone-200">
+                        <h3 class="font-bold text-lg border-b pb-2 mb-4 text-brand-dark">B. Guiding the Material</h3>
+                        <ul class="list-disc pl-5 space-y-3 text-stone-700 text-sm">
+                            <li><strong>Primary Facilitators:</strong> Trained volunteers lead this phase (1 to 3 sessions). You are a guide, not a therapist.</li>
+                            <li><strong>Focus on Identity:</strong> Addiction thrives on shame; the cure is understanding they are a redeemed child of God.</li>
+                            <li><strong>Pacing:</strong> Do not rush. Let the Holy Spirit guide the timing. Listen more than you speak.</li>
+                            <li class="bg-amber-50 p-3 rounded border border-amber-200 mt-2 text-amber-900">
+                                <strong>&#9888; Consulting Restorative Prayer:</strong> If a man hits a severe spiritual roadblock or complex wounds, refer him to the Restorative Prayer Ministry for a specialized consultation before proceeding.
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Interactive Checklist -->
+                <div class="bg-stone-100 p-6 rounded-xl border border-stone-300 h-fit">
+                    <h3 class="font-bold text-xl mb-2 flex items-center">
+                        <span class="mr-2">&#9745;</span> Group Readiness Assessment
+                    </h3>
+                    <p class="text-sm text-stone-600 mb-6">Interact with this checklist during your final Phase 1 meeting to determine if the individual is ready to transition to the Proven Men small group.</p>
+                    
+                    <form id="readiness-form" class="space-y-4">
+                        <label class="flex items-start space-x-3 p-3 bg-white rounded shadow-sm cursor-pointer hover:bg-stone-50">
+                            <input type="checkbox" class="readiness-cb mt-1 h-5 w-5 text-brand rounded focus:ring-brand" onchange="checkReadiness()">
+                            <div>
+                                <span class="block font-bold text-stone-800">1. Ownership</span>
+                                <span class="block text-sm text-stone-600">He takes responsibility for his actions without blaming his spouse, his past, or his stress.</span>
+                            </div>
+                        </label>
+                        
+                        <label class="flex items-start space-x-3 p-3 bg-white rounded shadow-sm cursor-pointer hover:bg-stone-50">
+                            <input type="checkbox" class="readiness-cb mt-1 h-5 w-5 text-brand rounded focus:ring-brand" onchange="checkReadiness()">
+                            <div>
+                                <span class="block font-bold text-stone-800">2. Vulnerability</span>
+                                <span class="block text-sm text-stone-600">He is willing to be honest about his current struggles, fitting the "no curtains" culture.</span>
+                            </div>
+                        </label>
+
+                        <label class="flex items-start space-x-3 p-3 bg-white rounded shadow-sm cursor-pointer hover:bg-stone-50">
+                            <input type="checkbox" class="readiness-cb mt-1 h-5 w-5 text-brand rounded focus:ring-brand" onchange="checkReadiness()">
+                            <div>
+                                <span class="block font-bold text-stone-800">3. Completion</span>
+                                <span class="block text-sm text-stone-600">He has earnestly worked through the Steps to Freedom and understands recovery is based on grace, not legalism.</span>
+                            </div>
+                        </label>
+                    </form>
+
+                    <div id="readiness-alert" class="mt-6 p-4 rounded-lg bg-stone-200 text-stone-500 font-bold text-center transition-colors duration-300">
+                        Complete checklist to clear for Phase 2
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PHASE 2 SECTION -->
+        <section id="phase2" class="content-section hide-section fade-in">
+            <div class="mb-8">
+                <h2 class="text-2xl font-bold text-stone-900 mb-2">Phase Two: 'Proven Men' Group SOP</h2>
+                <p class="text-stone-600 max-w-3xl">
+                    Once the foundation is set, men transition into a 12-week Proven Men small group. This section outlines the structure and rules for a healthy group dynamic.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
+                
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-stone-200">
+                    <h3 class="text-center font-bold text-lg mb-2">90-Minute Meeting Breakdown</h3>
+                    <p class="text-center text-sm text-stone-500 mb-4">Hover over chart segments for details</p>
+                    <!-- Chart Container -->
+                    <div class="chart-container">
+                        <canvas id="meetingChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="space-y-6">
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-brand-light border-t-4 border-t-brand">
+                        <h3 class="font-bold text-xl mb-4 flex items-center">
+                            <span class="mr-2 text-brand">&#9878;</span> Group Etiquette & Rules
+                        </h3>
+                        <ul class="space-y-4 text-stone-700">
+                            <li class="flex items-start">
+                                <span class="text-brand font-bold mr-2 text-lg">&#8226;</span>
+                                <div>
+                                    <strong class="block text-stone-900">No Fixing</strong>
+                                    <span class="text-sm">We are here to listen and support, not fix. No unasked-for advice. Use "I" statements instead of "You" statements.</span>
+                                </div>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="text-brand font-bold mr-2 text-lg">&#8226;</span>
+                                <div>
+                                    <strong class="block text-stone-900">Share the Floor</strong>
+                                    <span class="text-sm">Leaders must gently manage time so every man has a chance to speak.</span>
+                                </div>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="text-brand font-bold mr-2 text-lg">&#8226;</span>
+                                <div>
+                                    <strong class="block text-stone-900">The "No Curtains" Rule</strong>
+                                    <span class="text-sm">Absolute honesty is expected, but <em>graphic details are not allowed</em>. Share the struggle, not the mental images. Don't cause others to stumble.</span>
+                                </div>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="text-brand font-bold mr-2 text-lg">&#8226;</span>
+                                <div>
+                                    <strong class="block text-stone-900">Confidentiality</strong>
+                                    <span class="text-sm">What is said here stays here. <strong>Exception:</strong> Confidentiality ends where harm begins (See Disclosures policy).</span>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- POLICIES SECTION -->
+        <section id="policies" class="content-section hide-section fade-in">
+            <div class="mb-8">
+                <h2 class="text-2xl font-bold text-warning mb-2 flex items-center">
+                    <span class="mr-2">&#9888;</span> Disclosures and Legal Policy
+                </h2>
+                <p class="text-stone-700 max-w-3xl font-medium">
+                    Because of the sensitive nature of sexual struggles, church leadership and volunteers must be prepared for difficult disclosures. Confidentiality is crucial, but it is not absolute.
+                </p>
+            </div>
+
+            <div class="bg-warning-light p-6 rounded-xl border border-warning mb-8">
+                <h3 class="font-bold text-warning text-xl mb-4">Mandatory Reporting Thresholds</h3>
+                <p class="text-sm text-stone-800 mb-4">Volunteers must IMMEDIATELY report the following to Pastor Nathan or designated church leadership. Church leadership will involve legal authorities.</p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="bg-white p-4 rounded shadow-sm border-l-4 border-warning">
+                        <h4 class="font-bold text-stone-900">Child Exploitation</h4>
+                        <p class="text-sm text-stone-600 mt-1">Viewing, possessing, or seeking out material involving minors breaks confidentiality immediately. Pastors are mandatory reporters.</p>
+                    </div>
+                    <div class="bg-white p-4 rounded shadow-sm border-l-4 border-warning">
+                        <h4 class="font-bold text-stone-900">Harm to Self</h4>
+                        <p class="text-sm text-stone-600 mt-1">If a man expresses active suicidal thoughts with a specific plan or intent.</p>
+                    </div>
+                    <div class="bg-white p-4 rounded shadow-sm border-l-4 border-warning">
+                        <h4 class="font-bold text-stone-900">Harm to Others</h4>
+                        <p class="text-sm text-stone-600 mt-1">Threats of physical violence or abuse against a spouse, children, or anyone else.</p>
+                    </div>
+                    <div class="bg-white p-4 rounded shadow-sm border-l-4 border-warning">
+                        <h4 class="font-bold text-stone-900">Illegal Acts</h4>
+                        <p class="text-sm text-stone-600 mt-1">Any disclosure of sexual assault, rape, or non-consensual sharing of intimate images.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-stone-800 text-stone-100 p-6 rounded-xl shadow-lg">
+                <h3 class="font-bold text-lg mb-4 text-white">Interactive Scenario: How to Handle a Critical Disclosure in the Moment</h3>
+                <div class="space-y-4">
+                    <button onclick="toggleScenario('step1')" class="w-full text-left bg-stone-700 p-4 rounded hover:bg-stone-600 transition-colors flex justify-between items-center">
+                        <span class="font-bold">Step 1: Stop the Conversation Gently but Firmly</span>
+                        <span>&#9660;</span>
+                    </button>
+                    <div id="step1" class="hidden p-4 bg-stone-900 rounded text-stone-300 text-sm border-l-2 border-brand">
+                        If a man begins to confess to something involving a minor or violence, the leader must interrupt immediately.
+                    </div>
+
+                    <button onclick="toggleScenario('step2')" class="w-full text-left bg-stone-700 p-4 rounded hover:bg-stone-600 transition-colors flex justify-between items-center">
+                        <span class="font-bold">Step 2: Know What to Say (Script)</span>
+                        <span>&#9660;</span>
+                    </button>
+                    <div id="step2" class="hidden p-4 bg-stone-900 rounded text-stone-300 text-sm border-l-2 border-brand italic">
+                        "Brother, I need to pause you right there. I care about you deeply, but as we agreed in week one, I am required by law and church policy to report anything involving minors or immediate harm. We need to stop this meeting and bring Pastor Nathan in to help us navigate this."
+                    </div>
+
+                    <button onclick="toggleScenario('step3')" class="w-full text-left bg-stone-700 p-4 rounded hover:bg-stone-600 transition-colors flex justify-between items-center">
+                        <span class="font-bold">Step 3: Immediate Action Steps</span>
+                        <span>&#9660;</span>
+                    </button>
+                    <div id="step3" class="hidden p-4 bg-stone-900 rounded text-stone-300 text-sm border-l-2 border-brand">
+                        Ensure the safety of everyone. Do not leave the individual alone if they are a threat to themselves. Write down the conversation factually (who, what, when, where) and hand it to church leadership immediately.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TRAINING SECTION -->
+        <section id="training" class="content-section hide-section fade-in">
+            <div class="mb-8">
+                <h2 class="text-2xl font-bold text-stone-900 mb-2">Volunteer Training Tips</h2>
+                <p class="text-stone-600 max-w-3xl">
+                    Leading a recovery group requires a balance of immense grace and firm truth. This section outlines best practices for cultivating our culture and managing the heavy burdens of leadership.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-stone-200">
+                    <h3 class="text-lg font-bold text-brand-dark mb-3">Cultivating Culture</h3>
+                    <ul class="space-y-4">
+                        <li>
+                            <strong class="block text-stone-800">Lead with Your Limp</strong>
+                            <span class="text-sm text-stone-600">Openness creates openness. Go first during check-ins and be honest about your own daily need for Jesus.</span>
+                        </li>
+                        <li>
+                            <strong class="block text-stone-800">Celebrate Honesty</strong>
+                            <span class="text-sm text-stone-600">When a man confesses a failure, respond with gratitude for his courage to bring it into the light, not a lecture.</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-stone-200">
+                    <h3 class="text-lg font-bold text-brand-dark mb-3">Grace & Accountability</h3>
+                    <ul class="space-y-4">
+                        <li>
+                            <strong class="block text-stone-800">Grace First</strong>
+                            <span class="text-sm text-stone-600">Remind men that a slip-up is a stumble, not a change in who they are (children of God).</span>
+                        </li>
+                        <li>
+                            <strong class="block text-stone-800">Action-Oriented Accountability</strong>
+                            <span class="text-sm text-stone-600">Don't just ask "Did you mess up?" Ask, "What steps are we taking this week to protect your heart?" (e.g., filters, routines).</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- The Three-Tiered Approach (Organize/Hierarchy) -->
+            <div class="bg-stone-100 p-8 rounded-xl border border-stone-200 text-center">
+                <h3 class="text-xl font-bold text-stone-900 mb-2">Stay in Your Lane: A Three-Tiered Approach</h3>
+                <p class="text-sm text-stone-600 mb-8 max-w-2xl mx-auto">Remind volunteers they are spiritual facilitators, not licensed therapists. Knowing when to refer a man ensures he gets the right help and protects the leader from burnout.</p>
+                
+                <div class="flex flex-col md:flex-row justify-center items-stretch gap-4 max-w-4xl mx-auto">
+                    <!-- Tier 1 -->
+                    <div class="tier-card flex-1 bg-white p-6 rounded shadow flex flex-col items-center">
+                        <span class="text-4xl mb-3">&#128101;</span>
+                        <h4 class="font-bold text-stone-800 mb-2">Tier 1: Volunteer Leader</h4>
+                        <p class="text-xs text-stone-600">Handles general accountability, weekly group discussions, discipleship, and prayer.</p>
+                    </div>
+                    <!-- Connector (Hidden on mobile, visible on desktop) -->
+                    <div class="hidden md:flex items-center text-stone-400 text-2xl">&#10140;</div>
+                    <!-- Tier 2 -->
+                    <div class="tier-card flex-1 bg-white p-6 rounded shadow flex flex-col items-center border-t-amber-500">
+                        <span class="text-4xl mb-3">&#128330;</span> <!-- Praying hands/Dove equivalent -->
+                        <h4 class="font-bold text-stone-800 mb-2">Tier 2: Restorative Prayer</h4>
+                        <p class="text-xs text-stone-600">Consultants for complex spiritual oppression, deep emotional blockages, or severe spiritual roadblocks.</p>
+                    </div>
+                    <!-- Connector -->
+                    <div class="hidden md:flex items-center text-stone-400 text-2xl">&#10140;</div>
+                    <!-- Tier 3 -->
+                    <div class="tier-card flex-1 bg-white p-6 rounded shadow flex flex-col items-center border-t-red-500">
+                        <span class="text-4xl mb-3">&#10015;</span> <!-- Medical cross equivalent -->
+                        <h4 class="font-bold text-stone-800 mb-2">Tier 3: Professional Counselor</h4>
+                        <p class="text-xs text-stone-600">Referrals for severe clinical trauma, persistent mental health crises, or specialized therapy needs.</p>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- JavaScript Logic -->
+    <script>
+        // --- Navigation Logic ---
+        function navigate(targetId) {
+            // Update buttons
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('nav-active');
+                if(btn.dataset.target === targetId) {
+                    btn.classList.add('nav-active');
+                }
+            });
+
+            // Update content sections
+            document.querySelectorAll('.content-section').forEach(section => {
+                if(section.id === targetId) {
+                    section.classList.remove('hide-section');
+                } else {
+                    section.classList.add('hide-section');
+                }
+            });
+        }
+
+        // --- Interactive Scenario Logic ---
+        function toggleScenario(stepId) {
+            const el = document.getElementById(stepId);
+            if(el.classList.contains('hidden')) {
+                el.classList.remove('hidden');
+                el.classList.add('fade-in');
+            } else {
+                el.classList.add('hidden');
+            }
+        }
+
+        // --- Readiness Checklist Logic ---
+        function checkReadiness() {
+            const checkboxes = document.querySelectorAll('.readiness-cb');
+            let checkedCount = 0;
+            checkboxes.forEach(cb => { if(cb.checked) checkedCount++; });
+
+            const alertBox = document.getElementById('readiness-alert');
+            
+            if (checkedCount === 3) {
+                alertBox.className = "mt-6 p-4 rounded-lg bg-green-100 text-green-800 font-bold text-center transition-colors duration-300";
+                alertBox.innerHTML = "&#10004; Individual is cleared to transition to Phase 2 (Proven Men Groups).";
+            } else {
+                alertBox.className = "mt-6 p-4 rounded-lg bg-stone-200 text-stone-500 font-bold text-center transition-colors duration-300";
+                alertBox.innerHTML = `Complete checklist to clear for Phase 2 (${checkedCount}/3)`;
+            }
+        }
+
+        // --- Chart.js Initializations ---
+        document.addEventListener('DOMContentLoaded', function() {
+            
+            // 1. Pipeline Chart (Overview)
+            const ctxPipeline = document.getElementById('pipelineChart').getContext('2d');
+            new Chart(ctxPipeline, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Phase 1: 1-on-1', 'Phase 2: Groups', 'Ongoing Support'],
+                    datasets: [{
+                        data: [20, 60, 20], // Conceptual capacity distribution
+                        backgroundColor: [
+                            '#e0f2fe', // sky-100
+                            '#0ea5e9', // sky-500
+                            '#d6d3d1'  // stone-300
+                        ],
+                        borderWidth: 0,
+                        hoverOffset: 4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false, // CRITICAL for chart-container to control height
+                    plugins: {
+                        legend: { position: 'bottom' },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return context.label + ': ~' + context.parsed + '% of men';
+                                }
+                            }
+                        }
+                    },
+                    cutout: '70%'
+                }
+            });
+
+            // 2. Meeting Format Chart (Phase 2)
+            const ctxMeeting = document.getElementById('meetingChart').getContext('2d');
+            new Chart(ctxMeeting, {
+                type: 'pie',
+                data: {
+                    labels: ['Welcome & Prayer', 'Check-In', 'Workbook Discussion', 'Closing Prayer'],
+                    datasets: [{
+                        data: [5, 30, 45, 10], // Minutes
+                        backgroundColor: [
+                            '#78716c', // stone-500
+                            '#0ea5e9', // sky-500
+                            '#0369a1', // sky-700
+                            '#a8a29e'  // stone-400
+                        ],
+                        borderWidth: 2,
+                        borderColor: '#ffffff'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false, // CRITICAL for chart-container constraints
+                    plugins: {
+                        legend: { position: 'right' },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return ' ' + context.label + ': ' + context.parsed + ' mins';
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+
+        });
+    </script>
+</body>
+</html>
